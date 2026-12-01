@@ -233,12 +233,19 @@ export interface EnergyWaterGraphCardConfig extends EnergyCardConfig {
   combine_sources?: boolean;
 }
 
-export interface EnergyDevicesGraphCardConfig extends EnergyCardConfig {
-  type: "energy-devices-graph";
+export interface EnergyCardDevicesGraphConfig extends EnergyCardConfig {
   max_devices?: number;
   hide_compound_stats?: boolean;
   modes?: ("bar" | "pie")[];
   expand_legend?: boolean;
+}
+
+export interface EnergyDevicesGraphCardConfig extends EnergyCardDevicesGraphConfig {
+  type: "energy-devices-graph";
+}
+
+export interface GasDevicesGraphCardConfig extends EnergyCardDevicesGraphConfig {
+  type: "gas-devices-graph";
 }
 
 export interface EnergyCardDevicesDetailGraphConfig extends EnergyCardConfig {

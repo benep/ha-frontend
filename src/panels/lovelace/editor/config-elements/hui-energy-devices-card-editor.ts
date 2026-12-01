@@ -22,6 +22,7 @@ import type {
   EnergyCardConfig,
   EnergyDevicesDetailGraphCardConfig,
   EnergyDevicesGraphCardConfig,
+  GasDevicesGraphCardConfig,
   GasDevicesDetailGraphCardConfig,
 } from "../../cards/types";
 import type { LovelaceCardEditor } from "../../types";
@@ -38,6 +39,7 @@ const cardConfigStruct = assign(
     type: union([
       literal("energy-devices-graph"),
       literal("energy-devices-detail-graph"),
+      literal("gas-devices-graph"),
       literal("gas-devices-detail-graph"),
     ]),
     title: optional(string()),
@@ -51,10 +53,18 @@ const cardConfigStruct = assign(
 
 const chartModeOpts = ["bar", "pie"] as const;
 
+// Options the devices graphs have and the detail graphs don't
+const DEVICES_GRAPH_ONLY = {
+  field: "type",
+  operator: "in",
+  value: ["energy-devices-graph", "gas-devices-graph"],
+} as const;
+
 type EnergyDevicesCardConfig =
   | EnergyCardConfig
   | EnergyDevicesGraphCardConfig
   | EnergyDevicesDetailGraphCardConfig
+  | GasDevicesGraphCardConfig
   | GasDevicesDetailGraphCardConfig;
 @customElement("hui-energy-devices-card-editor")
 export class HuiEnergyDevicesCardEditor
@@ -80,7 +90,7 @@ export class HuiEnergyDevicesCardEditor
           {
             name: "modes",
             required: false,
-            visible: { field: "type", value: "energy-devices-graph" },
+            visible: DEVICES_GRAPH_ONLY,
             selector: {
               select: {
                 multiple: true,
@@ -97,7 +107,7 @@ export class HuiEnergyDevicesCardEditor
           {
             name: "hide_compound_stats",
             required: false,
-            visible: { field: "type", value: "energy-devices-graph" },
+            visible: DEVICES_GRAPH_ONLY,
             selector: { boolean: {} },
           },
           {
